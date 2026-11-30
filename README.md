@@ -142,6 +142,17 @@ webindex mcp                      # serve fetch/extract to an agent over stdio
 webindex doctor                   # which rungs and helpers are available here
 ```
 
+#### [webslm](https://github.com/maxgfr/webslm)
+
+Run and serve small Hugging Face language models on the CPU
+
+```bash
+brew install maxgfr/tap/webslm
+webslm search qwen                                 # models webslm can run, with size and RAM
+webslm run Qwen/Qwen3-0.6B "Hello" --no-think      # downloads the model on first use
+webslm serve HuggingFaceTB/SmolLM2-360M-Instruct   # OpenAI-compatible API on port 8080
+```
+
 ### Git and GitHub
 
 #### [git-pilot](https://github.com/maxgfr/git-pilot)

@@ -70,7 +70,7 @@ introduces a new one.
 
 ## Patterns
 
-### Binary formulas (binance-historical, rshc, llm-models, codexify, scopelet, secretgate, troupe, veil, pdfvault, pixvault, aparte, nuee, obscura, hush, termrevive, verbatim, otpx, nubes)
+### Binary formulas (binance-historical, rshc, llm-models, codexify, scopelet, secretgate, troupe, veil, pdfvault, pixvault, aparte, nuee, obscura, hush, termrevive, verbatim, otpx, nubes, webslm)
 - Download pre-compiled binaries per platform from GitHub Releases
 - Platform detection: `on_macos do / on_arm do`, `on_intel do`, `on_linux do`
 
@@ -137,6 +137,7 @@ introduces a new one.
 | 11:30 | otpx |
 | 12:30 | nubes |
 | 13:30 | leboncoin-cdp |
+| 14:30 | webslm |
 | every 2 h at :45 | crible |
 
 All formulas have an update workflow — never leave one manually updated
@@ -334,6 +335,17 @@ the workflow runs every 2 hours (at :45, off the other slots) instead of once a
 day. No `version` line: brew scans it from the `v…` URL and the workflow reads
 it back from there. The formula test checks `--version` against the formula's
 version, and `--help`.
+
+Note for webslm: a Rust CLI released like scopelet: `v*` tags (pushed by
+hand, the release workflow checks the tag against the Cargo workspace version),
+assets named by Rust target triple (`webslm-aarch64-apple-darwin`), no
+`version` line (brew scans `0.1.0` from the `v0.1.0` URLs, and the workflow
+compares the bare number read back from the first `url`). The release also
+publishes static `*-unknown-linux-musl` binaries (used by its Docker image) and
+`SHA256SUMS`, which are not Homebrew artifacts and are not checksummed. Models
+are not bundled: they download on first use into the user cache
+(`~/Library/Caches/webslm` or `~/.cache/webslm`). The formula test is offline:
+`--version`, and `webslm ls` against an empty `WEBSLM_CACHE_DIR` in `testpath`.
 
 Note for leboncoin-cdp: a source formula like snatch, but with no npm step:
 `scripts/leboncoin.mjs` is a zero-dependency Node ESM bundle (node >= 18).
