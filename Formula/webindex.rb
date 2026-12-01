@@ -1,8 +1,8 @@
 class Webindex < Formula
   desc "Extract clean text from URLs, PDFs and office files, with an MCP server"
   homepage "https://github.com/maxgfr/webindex"
-  url "https://github.com/maxgfr/webindex/archive/refs/tags/v1.37.3.tar.gz"
-  sha256 "2db0db874b1800bdad5dfa3eed146637c49da7ffe8137e5a6efff77c751368b4"
+  url "https://github.com/maxgfr/webindex/archive/refs/tags/v1.38.0.tar.gz"
+  sha256 "0eb8e4d051dbc5902d95e1ce660095ec8e3611df2c409f7ef1b9cb289df6c1af"
   license "MIT"
 
   depends_on "node"
