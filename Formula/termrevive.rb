@@ -7,13 +7,13 @@ class Termrevive < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/termrevive/releases/download/v1.4.0/termrevive-aarch64-apple-darwin"
-      sha256 "a33206018a37720468bcce789bfd1d8ad1b0a9751becb4a9cd2e062a52db840f"
+      url "https://github.com/maxgfr/termrevive/releases/download/v1.7.0/termrevive-aarch64-apple-darwin"
+      sha256 "e7f90c4e867acc2b2972c72c0a3b246891ec69aa17952e82f1b5327eaf177d8c"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/termrevive/releases/download/v1.4.0/termrevive-x86_64-apple-darwin"
-      sha256 "3870ef074478b33edfb7eb81fb04f19e7875e9d92dc448562aae90cb2176c135"
+      url "https://github.com/maxgfr/termrevive/releases/download/v1.7.0/termrevive-x86_64-apple-darwin"
+      sha256 "96ab9588c8008a00f437220263918bf459a24908de483948a14e4745bf824540"
     end
   end
 
