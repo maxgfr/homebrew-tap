@@ -1,8 +1,8 @@
 class WebWatcher < Formula
   desc "Watch APIs and websites for changes and get notified in the terminal"
   homepage "https://github.com/maxgfr/web-watcher"
-  url "https://github.com/maxgfr/web-watcher/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "30708a38df5317247987a7ba9bbd6b409afa6da022876f4768d5cb55628bade2"
+  url "https://github.com/maxgfr/web-watcher/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "4809157f9817d5ddc3d4b6fa37c86efc2a113d8ce3d03e366e194731bf56ef06"
   license "MIT"
 
   depends_on "curl"
