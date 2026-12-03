@@ -1,8 +1,8 @@
 class GitRecap < Formula
   desc "Generate monthly commit recaps with AI summaries and bullet points"
   homepage "https://github.com/maxgfr/git-recap"
-  url "https://github.com/maxgfr/git-recap/archive/refs/tags/v2.2.0.tar.gz"
-  sha256 "096161f9be59b45f70a4d063a46a3440db49b7c93ab5e3408f957094fe4d2dbd"
+  url "https://github.com/maxgfr/git-recap/archive/refs/tags/v2.3.0.tar.gz"
+  sha256 "e52df8b41b0317350241b39e329ef20ca79712f115a27441b4c77621a414cb3e"
   license "MIT"
 
   depends_on "gh"
