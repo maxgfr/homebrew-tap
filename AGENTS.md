@@ -70,7 +70,7 @@ introduces a new one.
 
 ## Patterns
 
-### Binary formulas (binance-historical, rshc, llm-models, codexify, scopelet, secretgate, troupe, veil, pdfvault, pixvault, aparte, nuee, obscura, hush, termrevive, verbatim, otpx, nubes, webslm)
+### Binary formulas (binance-historical, rshc, llm-models, codexify, scopelet, secretgate, troupe, veil, pdfvault, pixvault, aparte, nuee, obscura, hush, termrevive, verbatim, otpx, nubes, webslm, pqbox)
 - Download pre-compiled binaries per platform from GitHub Releases
 - Platform detection: `on_macos do / on_arm do`, `on_intel do`, `on_linux do`
 
@@ -138,6 +138,7 @@ introduces a new one.
 | 12:30 | nubes |
 | 13:30 | leboncoin-cdp |
 | 14:30 | webslm |
+| 15:30 | pqbox |
 | every 2 h at :45 | crible |
 
 All formulas have an update workflow — never leave one manually updated
@@ -270,6 +271,16 @@ first `url`; they pick the newest `^v[0-9]` release rather than
 `testpath`, which must create the identity key once and print the same id. The
 aparte CLI has no vault command yet, so its test has no vault round trip.
 nuee is dual-licensed: `license any_of: ["MIT", "Apache-2.0"]`.
+
+Note for pqbox: a Rust CLI released exactly like aparte: `v*` tags (the
+workflow picks the newest `^v[0-9]` release), assets named by Rust target triple
+(`pqbox-aarch64-apple-darwin`), no `version` line (brew scans `1.0.0` from the
+`v1.0.0` URLs; the workflow reads the current tag from the first `url`). The
+release also publishes Python wheels, an sdist, an npm tarball and
+`SHA256SUMS`, which are not Homebrew artifacts and are not checksummed. No
+homebrew-core formula or cask is named `pqbox`, so there is no `conflicts_with`.
+The formula test is offline: `--version`, and `pqbox selftest` (seal/open and
+sign/verify round trips with tamper refusal, plus frozen known answers).
 
 Note for obscura: the maxgfr/obscura repo is a web app plus a Rust CLI released
 exactly like veil: only its `cli-v*` tags are CLI releases (the workflow picks

@@ -1,0 +1,155 @@
+name: Update pqbox Formula
+
+on:
+  schedule:
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-formula:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get latest release info
+        id: get_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Releases are tagged `v*`; filter on it rather than trusting `releases/latest`.
+          VERSION=$(curl -s -H "Authorization: token $GH_TOKEN" "https://api.github.com/repos/maxgfr/pqbox/releases?per_page=20" \
+            | jq -r '[.[] | select(.draft == false and .prerelease == false and (.tag_name | test("^v[0-9]")))][0].tag_name')
+
+          if [ -z "$VERSION" ] || [ "$VERSION" == "null" ]; then
+            echo "No release found"
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Latest version: $VERSION"
+
+      - name: Download binaries and calculate SHA256
+        id: calculate_sha
+        run: |
+          VERSION="${{ steps.get_release.outputs.version }}"
+          BASE_URL="https://github.com/maxgfr/pqbox/releases/download/${VERSION}"
+
+          # Binaries are named by Rust target triple. SHA256SUMS is not a Homebrew artifact.
+          for binary in pqbox-aarch64-apple-darwin pqbox-x86_64-apple-darwin pqbox-aarch64-unknown-linux-gnu pqbox-x86_64-unknown-linux-gnu; do
+            echo "Downloading ${binary}..."
+            curl -L -f -o "${binary}" "${BASE_URL}/${binary}" || { echo "Failed to download ${binary}"; exit 1; }
+            SHA=$(sha256sum "${binary}" | awk '{print $1}')
+            KEY=$(echo "${binary}" | tr '-' '_')
+            echo "sha_${KEY}=${SHA}" >> "$GITHUB_OUTPUT"
+            echo "${binary} SHA256: ${SHA}"
+          done
+
+          rm -f pqbox-*
+
+      - name: Check if update is needed
+        id: check_update
+        run: |
+          # No version line in the formula (brew reads it from the URLs): the current tag is read from the first URL.
+          CURRENT_VERSION=$(grep -m1 'url "' Formula/pqbox.rb | sed -E 's|.*/releases/download/([^/]+)/.*|\1|')
+          NEW_VERSION="${{ steps.get_release.outputs.version }}"
+
+          echo "Current version: $CURRENT_VERSION"
+          echo "New version: $NEW_VERSION"
+
+          if [ "$CURRENT_VERSION" != "$NEW_VERSION" ]; then
+            echo "needs_update=true" >> "$GITHUB_OUTPUT"
+            echo "Update needed!"
+          else
+            echo "needs_update=false" >> "$GITHUB_OUTPUT"
+            echo "Already up to date"
+          fi
+
+      - name: Update Formula
+        if: steps.check_update.outputs.needs_update == 'true'
+        run: |
+          VERSION="${{ steps.get_release.outputs.version }}"
+          SHA_MACOS_ARM64="${{ steps.calculate_sha.outputs.sha_pqbox_aarch64_apple_darwin }}"
+          SHA_MACOS_X64="${{ steps.calculate_sha.outputs.sha_pqbox_x86_64_apple_darwin }}"
+          SHA_LINUX_ARM64="${{ steps.calculate_sha.outputs.sha_pqbox_aarch64_unknown_linux_gnu }}"
+          SHA_LINUX_X64="${{ steps.calculate_sha.outputs.sha_pqbox_x86_64_unknown_linux_gnu }}"
+
+          cat > Formula/pqbox.rb << EOF
+          class Pqbox < Formula
+            desc "Seal, sign and verify files with hybrid post-quantum cryptography"
+            homepage "https://github.com/maxgfr/pqbox"
+            license "MIT"
+
+            on_macos do
+              on_arm do
+                url "https://github.com/maxgfr/pqbox/releases/download/${VERSION}/pqbox-aarch64-apple-darwin"
+                sha256 "${SHA_MACOS_ARM64}"
+              end
+
+              on_intel do
+                url "https://github.com/maxgfr/pqbox/releases/download/${VERSION}/pqbox-x86_64-apple-darwin"
+                sha256 "${SHA_MACOS_X64}"
+              end
+            end
+
+            on_linux do
+              on_arm do
+                url "https://github.com/maxgfr/pqbox/releases/download/${VERSION}/pqbox-aarch64-unknown-linux-gnu"
+                sha256 "${SHA_LINUX_ARM64}"
+              end
+
+              on_intel do
+                url "https://github.com/maxgfr/pqbox/releases/download/${VERSION}/pqbox-x86_64-unknown-linux-gnu"
+                sha256 "${SHA_LINUX_X64}"
+              end
+            end
+
+            def install
+              binary = Dir["pqbox-*"].first
+
+              if binary.nil?
+                opoo "No pqbox binary found"
+                return
+              end
+
+              chmod 0755, binary
+              bin.install binary => "pqbox"
+            end
+
+            test do
+              assert_match version.to_s, shell_output("#{bin}/pqbox --version")
+              # Offline self-check: seal/open and sign/verify round trips, tamper refusal, known answers.
+              assert_match(/selftest: all \d+ checks passed/, shell_output("#{bin}/pqbox selftest"))
+            end
+          end
+          EOF
+
+          echo "Formula updated successfully"
+
+      - name: Commit and push changes
+        if: steps.check_update.outputs.needs_update == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          git add Formula/pqbox.rb
+          git commit -m "chore: update pqbox to ${{ steps.get_release.outputs.version }}"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Summary
+        if: steps.check_update.outputs.needs_update == 'true'
+        run: |
+          {
+            echo "✅ Formula updated to version ${{ steps.get_release.outputs.version }}"
+            echo ""
+            echo "- **Version**: ${{ steps.get_release.outputs.version }}"
+            echo "- **macOS ARM64 SHA256**: ${{ steps.calculate_sha.outputs.sha_pqbox_aarch64_apple_darwin }}"
+            echo "- **macOS x64 SHA256**: ${{ steps.calculate_sha.outputs.sha_pqbox_x86_64_apple_darwin }}"
+            echo "- **Linux ARM64 SHA256**: ${{ steps.calculate_sha.outputs.sha_pqbox_aarch64_unknown_linux_gnu }}"
+            echo "- **Linux x64 SHA256**: ${{ steps.calculate_sha.outputs.sha_pqbox_x86_64_unknown_linux_gnu }}"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -254,6 +254,21 @@ otpx code github --copy                      # copied, cleared after 20 s
 otpx                                         # interactive view
 ```
 
+#### [pqbox](https://github.com/maxgfr/pqbox)
+
+Seal, sign and verify files with hybrid post-quantum cryptography
+
+```bash
+brew install maxgfr/tap/pqbox
+pqbox keygen kem --out me                     # writes me.pub and me.sec
+pqbox seal --to me.pub -i report.pdf -o report.pdf.box
+pqbox open --key me.sec -i report.pdf.box -o report.pdf
+pqbox keygen sign --out signer
+pqbox sign --key signer.sec -i report.pdf -o report.pdf.sig
+pqbox verify --key signer.pub --sig report.pdf.sig -i report.pdf
+pqbox selftest                                # offline self-check
+```
+
 #### [veil](https://github.com/maxgfr/veil)
 
 Transfer files and chat peer-to-peer with end-to-end encryption in Veil rooms
