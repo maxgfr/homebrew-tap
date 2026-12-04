@@ -5,25 +5,25 @@ class Hush < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/hush/releases/download/cli-v3.3.1/hush-aarch64-apple-darwin"
-      sha256 "d55fa630a54e83abffeabcd486f26aeb2eb5edda0fff461cc22e7ae3d9e19e0a"
+      url "https://github.com/maxgfr/hush/releases/download/cli-v4.1.2/hush-aarch64-apple-darwin"
+      sha256 "a963f0fdfecea7c0de70c0de8c00405165fbef0f963ce801bcdc807ac1c31974"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/hush/releases/download/cli-v3.3.1/hush-x86_64-apple-darwin"
-      sha256 "9028e8ef9d21901cf4f6652b17d9cd9b9fac860a09f8824d67549309baf047b7"
+      url "https://github.com/maxgfr/hush/releases/download/cli-v4.1.2/hush-x86_64-apple-darwin"
+      sha256 "184f05c87d39365898eeefd5d678edb3b27c5cf209038da9693acffc6c37b5fc"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/hush/releases/download/cli-v3.3.1/hush-aarch64-unknown-linux-gnu"
-      sha256 "2e3c62b43e5d221ebf8a0aae3dcb9abc1f76561d0632f5bfa4a66811f2a193b0"
+      url "https://github.com/maxgfr/hush/releases/download/cli-v4.1.2/hush-aarch64-unknown-linux-gnu"
+      sha256 "03db141e4371ecc9cdc805c6ab062b58cb3459416a3f251e3793730f416a27a6"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/hush/releases/download/cli-v3.3.1/hush-x86_64-unknown-linux-gnu"
-      sha256 "ac6062e3dd89762cf3a7a6fe1d6939a10389d29fd12dd8efc7f9c0d5e7cd5c64"
+      url "https://github.com/maxgfr/hush/releases/download/cli-v4.1.2/hush-x86_64-unknown-linux-gnu"
+      sha256 "e77db6ebfb7273c020e60c7270b0fdc7e9e187d8b120cba442d4f469873f918b"
     end
   end
 
