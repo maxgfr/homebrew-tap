@@ -5,25 +5,25 @@ class Obscura < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/obscura/releases/download/cli-v1.2.1/obscura-aarch64-apple-darwin"
-      sha256 "ba936006df8096c7c948a36d5bc5e2f7283b0c143eeea47a22d8640f66691ddf"
+      url "https://github.com/maxgfr/obscura/releases/download/cli-v2.0.0/obscura-aarch64-apple-darwin"
+      sha256 "432727ec58892f999ae72045fac4a3b2ebc1e3d0eadcb97799bd9bd0faf7ab49"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/obscura/releases/download/cli-v1.2.1/obscura-x86_64-apple-darwin"
-      sha256 "c8b6514933466e9bcfd3c3aad50874289444dbb2a7449ae716691347b826b978"
+      url "https://github.com/maxgfr/obscura/releases/download/cli-v2.0.0/obscura-x86_64-apple-darwin"
+      sha256 "c002d8f5bb57c20e8ed760c63f37981b3b485b9c237a5e03f53867dc8b149a44"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/obscura/releases/download/cli-v1.2.1/obscura-aarch64-unknown-linux-gnu"
-      sha256 "0a377e05252828631798bec5a8ef20a5c307bd52f0eb0b917e9b89d7b8eb2c45"
+      url "https://github.com/maxgfr/obscura/releases/download/cli-v2.0.0/obscura-aarch64-unknown-linux-gnu"
+      sha256 "9ef3155d65cefb92aef3fcf665b93dc64c1b9a3f7a32b5e13496df62b0efb3aa"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/obscura/releases/download/cli-v1.2.1/obscura-x86_64-unknown-linux-gnu"
-      sha256 "1e58b0ac6ba43e5d03d0f8d4d4b997689a75cf08fb84ae31c8362d21b40b4105"
+      url "https://github.com/maxgfr/obscura/releases/download/cli-v2.0.0/obscura-x86_64-unknown-linux-gnu"
+      sha256 "40bef3e70f6b096edd84fa04f61650c182c1ef4a7df426ad62804450cdc9a867"
     end
   end
 
