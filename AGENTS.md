@@ -48,6 +48,9 @@ Create `.github/workflows/update-<name>.yml` with:
 - Steps: get latest release, download binaries, calculate SHA256, check if update needed, update formula, commit & push
 - Use `GHTOKEN` secret for GitHub API calls
 - Use `GITHUB_TOKEN` for git push
+- Pin every action to a full commit SHA with its version as a comment, copied from
+  an existing workflow: `uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0`.
+  Never reference a mutable tag such as `@v4`; Dependabot keeps the pins current
 
 ### 2. Create the Formula
 

@@ -1,0 +1,13 @@
+# Keeps the actions pinned by commit SHA in .github/workflows up to date. A new
+# version is only proposed once it has been out for three days.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns: ["*"]
