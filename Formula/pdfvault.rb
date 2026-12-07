@@ -5,25 +5,25 @@ class Pdfvault < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.3/pdfvault-macos-arm64"
-      sha256 "babf1c3ba4715a4bdffcd1fd4282f40633b38c41132229aaae09fdd37515061f"
+      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.5/pdfvault-macos-arm64"
+      sha256 "08e319e75ce719efa7dec92a45d3fd4f925e0426bca4fb05e13c12c79eb8399f"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.3/pdfvault-macos-x64"
-      sha256 "afa4ebb9fa678a1704e586545faa42cefb0b9fb49748b3e51a8271b283fe2709"
+      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.5/pdfvault-macos-x64"
+      sha256 "b6e189f9c8169501787d4d5a0609d3514654fd586eaa7ac6ef9b8da8fce4df22"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.3/pdfvault-linux-arm64"
-      sha256 "515d2c13678cde759674974368c3eec93ea791042d37cbe3a1c9b4e9a2707ce4"
+      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.5/pdfvault-linux-arm64"
+      sha256 "b96350ae75e4c670d754e187e50297f8483730b71185d82f93f28466deb5da50"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.3/pdfvault-linux-x64"
-      sha256 "7d062de071018231da6ad847b634533694498c0a569ebe89f1af0076d959e3cb"
+      url "https://github.com/maxgfr/pdfvault/releases/download/v1.16.5/pdfvault-linux-x64"
+      sha256 "7d5cc901f61b1be00bf80f8775dd4a250aafc45263227b1f01fabd91dc4f13fe"
     end
   end
 
