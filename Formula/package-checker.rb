@@ -1,8 +1,8 @@
 class PackageChecker < Formula
   desc "Detect vulnerable npm packages with a lightweight shell script"
   homepage "https://github.com/maxgfr/package-checker.sh"
-  url "https://github.com/maxgfr/package-checker.sh/archive/refs/tags/v1.17.39.tar.gz"
-  sha256 "d3cfeb15045173ad38adad9f493384f5bb27f6b4de47d33ae3ac5ce0e53f1e83"
+  url "https://github.com/maxgfr/package-checker.sh/archive/refs/tags/v1.18.2.tar.gz"
+  sha256 "4651bd95e2348676b57a6bf468c1ec2fee9209411ab5c0a162d7480ef562a159"
   license "MIT"
 
   def install
