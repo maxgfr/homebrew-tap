@@ -5,25 +5,25 @@ class Pixvault < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.5/pixvault-macos-arm64"
-      sha256 "9e96954a6fb558a2d2f49080bd1149f1afbe242649c2670fb9213c57e4aac699"
+      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.7/pixvault-macos-arm64"
+      sha256 "2589c88330381636b01e2ad22aa28995ca915b655bf4140b0035210144b24bcf"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.5/pixvault-macos-x64"
-      sha256 "0d660acd31bc5e7702ff088836f94adabcfdf6fa99bce7c5485cf891edb3727d"
+      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.7/pixvault-macos-x64"
+      sha256 "beab13a500ca760f838ed28f283e95ab2274aa1a5e47f36ce512d5e44ee4a21a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.5/pixvault-linux-arm64"
-      sha256 "4ae64d45022240df95a51576951b4fde1c466e17e4cde3764b109feca2495c06"
+      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.7/pixvault-linux-arm64"
+      sha256 "66865013bea9f5dbcd450bb7e3ff89f385a842378f65779b838784d1061fb178"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.5/pixvault-linux-x64"
-      sha256 "c652eefdbfc6a8820ad5176fe90c637b314ab10d7b024ed79eb0ef49817b59d9"
+      url "https://github.com/maxgfr/pixvault/releases/download/v1.3.7/pixvault-linux-x64"
+      sha256 "ed98908aa7b1d2b8eae9d1594ed2884d24fe039c8dc5c77055e92952cd3c9d21"
     end
   end
 
