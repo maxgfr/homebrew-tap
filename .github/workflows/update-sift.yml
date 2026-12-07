@@ -28,6 +28,20 @@ jobs:
             exit 1
           fi
 
+          # Sift creates its release tag before the cross-platform builds upload
+          # binaries. Never update the formula from a partly published release;
+          # the release workflow reports real build failures independently.
+          if ! jq -e '
+            [.assets[] | select(.state == "uploaded") | .name] as $names |
+            ["sift-macos-arm64", "sift-macos-x64", "sift-linux-x64", "sift-linux-arm64"]
+            | all(. as $required | $names | index($required) != null)
+          ' <<< "$RELEASE_DATA" >/dev/null; then
+            echo "::warning::Release $VERSION is not fully uploaded yet; keeping the current formula."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
           # Tags are v-prefixed. The formula has no `version`: Homebrew scans it from
           # the URL, and the update check reads it back from there, without the `v`.
           echo "version=$VERSION" >> $GITHUB_OUTPUT
@@ -35,6 +49,7 @@ jobs:
           echo "Latest version: $VERSION"
 
       - name: Download binaries and calculate SHA256
+        if: steps.get_release.outputs.ready == 'true'
         id: calculate_sha
         run: |
           VERSION="${{ steps.get_release.outputs.version }}"
@@ -54,6 +69,7 @@ jobs:
           rm -f sift-*
 
       - name: Check if update is needed
+        if: steps.get_release.outputs.ready == 'true'
         id: check_update
         run: |
           CURRENT_VERSION=$(grep -m1 'url "' Formula/sift.rb | sed -E 's#.*/(releases/download|archive/refs/tags)/v?([^/"]+)(/|\.tar\.gz").*#\2#')
