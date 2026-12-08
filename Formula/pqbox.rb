@@ -5,25 +5,25 @@ class Pqbox < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.0/pqbox-aarch64-apple-darwin"
-      sha256 "637099df1a7e81624638a1c97175aaf5d2a630d78a76e468e7f9c61032bfd230"
+      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.1/pqbox-aarch64-apple-darwin"
+      sha256 "1f90d2664abe3c99267e4d9aa6162e83321c05ed6103611fed85e7d029ddcefb"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.0/pqbox-x86_64-apple-darwin"
-      sha256 "9612adf5c3ec5c5f0b10e14aa15d3e02f318607cafd6029aa318b4aeb3a1c21c"
+      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.1/pqbox-x86_64-apple-darwin"
+      sha256 "68c8d94ee8469b63fc010a09bbd84022913d1c71ed61cfba341bb232cf140a67"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.0/pqbox-aarch64-unknown-linux-gnu"
-      sha256 "0d6d452f2b4807236855c7e5f3525befb0123a79bc3e0eb3ce6030d341349a64"
+      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.1/pqbox-aarch64-unknown-linux-gnu"
+      sha256 "d735ae197c7d8d6bb3603846a3013ac750c397b95b7145f9629e5f5b5637d31f"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.0/pqbox-x86_64-unknown-linux-gnu"
-      sha256 "afe060df883b66a821ffd1bcb5deb1d6b608e99aae5e7fa81c45129644ce8ff3"
+      url "https://github.com/maxgfr/pqbox/releases/download/v1.4.1/pqbox-x86_64-unknown-linux-gnu"
+      sha256 "e845e5c6a4779fd2fe8f976d840b3f185d5626740661f93e5ab43d19f06e2dc5"
     end
   end
 
