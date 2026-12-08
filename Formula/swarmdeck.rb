@@ -1,8 +1,8 @@
 class Swarmdeck < Formula
   desc "Drive a Swarmdeck torrent server and edit .torrent files from the CLI or MCP"
   homepage "https://github.com/maxgfr/swarmdeck"
-  url "https://github.com/maxgfr/swarmdeck/archive/refs/tags/v1.1.4.tar.gz"
-  sha256 "fea19234d7481b4ceb9b5721f0cf83cec2b884d8260dfffd6cdb2acd52237d2c"
+  url "https://github.com/maxgfr/swarmdeck/archive/refs/tags/v1.1.6.tar.gz"
+  sha256 "b7930c9e15b15556cfbd3ee0524c83c403ca65e0f543a7a10f2fcde958395fcf"
   license "MIT"
 
   depends_on "node"
