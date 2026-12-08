@@ -5,25 +5,25 @@ class Troupe < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/troupe/releases/download/v0.9.2/troupe-macos-arm64"
-      sha256 "e558818e9024ee8c682de9d8d3c4c90121378567612b28859acd2cbf5caa053c"
+      url "https://github.com/maxgfr/troupe/releases/download/v0.9.4/troupe-macos-arm64"
+      sha256 "12695f50f97af886793031f8d793b0002d26e9bfebba6fed5f6a327105b9890b"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/troupe/releases/download/v0.9.2/troupe-macos-x64"
-      sha256 "3df52db35efd9193666132a64ae726f209d12668b729eea3997bc5a048678203"
+      url "https://github.com/maxgfr/troupe/releases/download/v0.9.4/troupe-macos-x64"
+      sha256 "65881e3e1bd77f014e1c552c1066198afeba13f6bf74f6ce428866ba48bead26"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/troupe/releases/download/v0.9.2/troupe-linux-arm64"
-      sha256 "84d6a47b3176e0f8cce2058cd08db82e77e22e5001affce43b49e0c0dbdb62d3"
+      url "https://github.com/maxgfr/troupe/releases/download/v0.9.4/troupe-linux-arm64"
+      sha256 "901f91cb297076a87e9d0326597d72234ea1853e5309e80120caf2b0aefba63c"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/troupe/releases/download/v0.9.2/troupe-linux-x64"
-      sha256 "d886fb258b68a9a9fe4be2ded8637067d51b1a03db74c11946f45563be6b3f0e"
+      url "https://github.com/maxgfr/troupe/releases/download/v0.9.4/troupe-linux-x64"
+      sha256 "4eb9d961e8bed7b128e7e21eb26cda16f049ad639ade6e15626ccf45387081ba"
     end
   end
 
