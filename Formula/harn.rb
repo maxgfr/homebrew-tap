@@ -1,6 +1,6 @@
 class Harn < Formula
-  desc "Run a minimal coding agent with any model or your ChatGPT plan"
-  homepage "https://github.com/maxgfr/harn"
+  desc "Run a shell-first coding agent with API models, ChatGPT or the Claude CLI"
+  homepage "https://maxgfr.github.io/harn/"
   license "MIT"
 
   on_macos do

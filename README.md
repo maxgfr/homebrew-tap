@@ -88,7 +88,7 @@ conforme --help
 
 #### [harn](https://github.com/maxgfr/harn)
 
-Run a minimal coding agent with any model or your ChatGPT plan
+Run a shell-first coding agent with API models, ChatGPT or the Claude CLI
 
 ```bash
 brew install maxgfr/tap/harn
