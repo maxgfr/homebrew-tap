@@ -73,7 +73,7 @@ introduces a new one.
 
 ## Patterns
 
-### Binary formulas (binance-historical, rshc, llm-models, codexify, scopelet, secretgate, troupe, veil, pdfvault, pixvault, aparte, nuee, obscura, hush, termrevive, verbatim, otpx, nubes, webslm, pqbox)
+### Binary formulas (binance-historical, rshc, llm-models, codexify, scopelet, secretgate, troupe, veil, pdfvault, pixvault, aparte, nuee, obscura, hush, termrevive, verbatim, otpx, nubes, webslm, pqbox, harn)
 - Download pre-compiled binaries per platform from GitHub Releases
 - Platform detection: `on_macos do / on_arm do`, `on_intel do`, `on_linux do`
 
@@ -142,6 +142,7 @@ introduces a new one.
 | 13:30 | leboncoin-cdp |
 | 14:30 | webslm |
 | 15:30 | pqbox |
+| 16:30 | harn |
 | every 2 h at :45 | crible |
 
 All formulas have an update workflow — never leave one manually updated

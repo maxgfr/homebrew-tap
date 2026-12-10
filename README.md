@@ -86,6 +86,15 @@ brew install maxgfr/tap/conforme
 conforme --help
 ```
 
+#### [harn](https://github.com/maxgfr/harn)
+
+Run a minimal coding agent with any model or your ChatGPT plan
+
+```bash
+brew install maxgfr/tap/harn
+harn doctor
+```
+
 #### [llm-models](https://github.com/maxgfr/llm-models)
 
 Find, compare and price LLM models from OpenRouter and models.dev

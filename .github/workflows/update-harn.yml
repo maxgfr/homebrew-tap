@@ -1,0 +1,139 @@
+name: Update harn Formula
+
+on:
+  schedule:
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-formula:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Get latest release info
+        id: get_release
+        env:
+          GH_TOKEN: ${{ secrets.GHTOKEN }}
+        run: |
+          RELEASE_DATA=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/maxgfr/harn/releases/latest)
+          TAG=$(echo "$RELEASE_DATA" | jq -r '.tag_name')
+
+          if [ -z "$TAG" ] || [ "$TAG" = "null" ]; then
+            echo "No release found"
+            exit 1
+          fi
+
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Latest release: $TAG"
+
+      - name: Download binaries and calculate SHA256
+        id: calculate_sha
+        env:
+          TAG: ${{ steps.get_release.outputs.tag }}
+        run: |
+          BASE_URL="https://github.com/maxgfr/harn/releases/download/${TAG}"
+
+          for binary in harn-macos-arm64 harn-macos-x64 harn-linux-arm64 harn-linux-x64; do
+            echo "Downloading ${binary}..."
+            curl -fsSL -o "${binary}" "${BASE_URL}/${binary}"
+            SHA=$(sha256sum "${binary}" | awk '{print $1}')
+            KEY=$(echo "${binary}" | tr '-' '_')
+            echo "sha_${KEY}=${SHA}" >> "$GITHUB_OUTPUT"
+          done
+
+          rm -f harn-*
+
+      - name: Check if update is needed
+        id: check_update
+        env:
+          NEW_VERSION: ${{ steps.get_release.outputs.version }}
+        run: |
+          CURRENT_TAG=$(grep 'releases/download/' Formula/harn.rb | head -1 | sed -E 's|.*/download/([^/]+)/.*|\1|')
+          CURRENT_VERSION="${CURRENT_TAG#v}"
+
+          if [ "$CURRENT_VERSION" != "$NEW_VERSION" ]; then
+            echo "needs_update=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_update=false" >> "$GITHUB_OUTPUT"
+            echo "Already up to date"
+          fi
+
+      - name: Update Formula
+        if: steps.check_update.outputs.needs_update == 'true'
+        env:
+          TAG: ${{ steps.get_release.outputs.tag }}
+          SHA_MACOS_ARM64: ${{ steps.calculate_sha.outputs.sha_harn_macos_arm64 }}
+          SHA_MACOS_X64: ${{ steps.calculate_sha.outputs.sha_harn_macos_x64 }}
+          SHA_LINUX_ARM64: ${{ steps.calculate_sha.outputs.sha_harn_linux_arm64 }}
+          SHA_LINUX_X64: ${{ steps.calculate_sha.outputs.sha_harn_linux_x64 }}
+        run: |
+          cat > Formula/harn.rb <<EOF
+          class Harn < Formula
+            desc "Run a minimal coding agent with any model or your ChatGPT plan"
+            homepage "https://github.com/maxgfr/harn"
+            license "MIT"
+
+            on_macos do
+              on_arm do
+                url "https://github.com/maxgfr/harn/releases/download/${TAG}/harn-macos-arm64"
+                sha256 "${SHA_MACOS_ARM64}"
+              end
+
+              on_intel do
+                url "https://github.com/maxgfr/harn/releases/download/${TAG}/harn-macos-x64"
+                sha256 "${SHA_MACOS_X64}"
+              end
+            end
+
+            on_linux do
+              on_arm do
+                url "https://github.com/maxgfr/harn/releases/download/${TAG}/harn-linux-arm64"
+                sha256 "${SHA_LINUX_ARM64}"
+              end
+
+              on_intel do
+                url "https://github.com/maxgfr/harn/releases/download/${TAG}/harn-linux-x64"
+                sha256 "${SHA_LINUX_X64}"
+              end
+            end
+
+            def install
+              binary = Dir["harn-*"].first
+
+              odie "No harn binary found" if binary.nil?
+
+              chmod 0755, binary
+              bin.install binary => "harn"
+            end
+
+            test do
+              assert_match "harn #{version}", shell_output("#{bin}/harn --version")
+            end
+          end
+          EOF
+
+      - name: Commit and push changes
+        if: steps.check_update.outputs.needs_update == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.get_release.outputs.version }}
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add Formula/harn.rb
+          git commit -m "chore: update harn to ${VERSION}"
+          git push
+
+      - name: Summary
+        env:
+          VERSION: ${{ steps.get_release.outputs.version }}
+        run: |
+          echo "Harn release checked: ${VERSION}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Formula update required: ${{ steps.check_update.outputs.needs_update }}" >> "$GITHUB_STEP_SUMMARY"
