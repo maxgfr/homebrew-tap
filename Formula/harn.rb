@@ -5,25 +5,25 @@ class Harn < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/harn/releases/download/v2.1.0/harn-macos-arm64"
-      sha256 "aba3b6bae8ed29f709da823170db50451890eb24c1f104a80b68db0d65c255ed"
+      url "https://github.com/maxgfr/harn/releases/download/v2.2.0/harn-macos-arm64"
+      sha256 "feed08515a802cfb9c6a936c283d25e570334d2265c1a019effdb5a8be633d59"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/harn/releases/download/v2.1.0/harn-macos-x64"
-      sha256 "ab3ec1477f618bbc066e3228d9e4f11cdeb0771425ff8b3c8646f714a3023fdf"
+      url "https://github.com/maxgfr/harn/releases/download/v2.2.0/harn-macos-x64"
+      sha256 "c8420c776d4cb04590b21656530c456e22b6628f11351d60c4e7188fcbdf04ea"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/harn/releases/download/v2.1.0/harn-linux-arm64"
-      sha256 "66094949409419aed92d035f0f31ab140064e964645f4f96bea3ad907730f341"
+      url "https://github.com/maxgfr/harn/releases/download/v2.2.0/harn-linux-arm64"
+      sha256 "681067b8163d4ebe4591bb561e88ba46889563ecc7fe346158916c68ecbba8d3"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/harn/releases/download/v2.1.0/harn-linux-x64"
-      sha256 "3ad1bf7d3569bf24bba9457205cc4c2222326b2c09bf73637d70284af1aae3ea"
+      url "https://github.com/maxgfr/harn/releases/download/v2.2.0/harn-linux-x64"
+      sha256 "446dd00c1616216ecb33b1f495e12d99bf888fe7425a8f0f68c798ccbb24033d"
     end
   end
 
