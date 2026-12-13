@@ -5,25 +5,25 @@ class Secretgate < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/secretgate/releases/download/v1.12.1/secretgate-macos-arm64"
-      sha256 "6cc1450d2f5375cae077a21c0c2069351e1024b474b106c081230c8c4a3173b3"
+      url "https://github.com/maxgfr/secretgate/releases/download/v1.13.1/secretgate-macos-arm64"
+      sha256 "cd40227293627b74980ccb1ceab0fd655c78b6e696b44b7eb779f28ebd29e820"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/secretgate/releases/download/v1.12.1/secretgate-macos-x64"
-      sha256 "02ad3e19b23b41f466841914eba3a2185abee10236254f7858efb8fe895fd683"
+      url "https://github.com/maxgfr/secretgate/releases/download/v1.13.1/secretgate-macos-x64"
+      sha256 "5af6de1de06a42d5526d473945ad842297da21d620af0b4308d6a9ec68101730"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/secretgate/releases/download/v1.12.1/secretgate-linux-arm64"
-      sha256 "858b6a8348e0a78ffc19c88f0534fcbef97dbbf0f1c091ae11fa7a4389eca625"
+      url "https://github.com/maxgfr/secretgate/releases/download/v1.13.1/secretgate-linux-arm64"
+      sha256 "90b89a1f8b90ab298aad65377d94e240736ec9418559bd6435cebb05f40e27cd"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/secretgate/releases/download/v1.12.1/secretgate-linux-x64"
-      sha256 "d8bcdf06e74d7736391a154e42108c972503e5cb774fe6c83d9b7eae08328af0"
+      url "https://github.com/maxgfr/secretgate/releases/download/v1.13.1/secretgate-linux-x64"
+      sha256 "d831fa8425f94b2df486d61efab5d1efe840bd252e3d7629cf69d4c0adb86a81"
     end
   end
 
