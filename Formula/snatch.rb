@@ -1,8 +1,8 @@
 class Snatch < Formula
   desc "Download videos with yt-dlp and a CDP browser fallback"
   homepage "https://github.com/maxgfr/snatch"
-  url "https://github.com/maxgfr/snatch/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "9c5f4cc8243f4ea3407af5377a8d0169d7df3de65da380d06807c44ca6909bc2"
+  url "https://github.com/maxgfr/snatch/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "ed639d89003bf45fdb1903e2030aeba01465359906554e9a4ca38fa9e06598de"
   license "MIT"
 
   depends_on "ffmpeg"
