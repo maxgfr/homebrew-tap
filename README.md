@@ -221,6 +221,18 @@ hush receive 'https://maxgfr.github.io/hush/#…' --out ~/Downloads
 hush backup inspect hush-backup.hush
 ```
 
+#### [mattermost-helpers](https://github.com/maxgfr/mattermost-helpers)
+
+Mark all as read, bulk-delete messages and run other Mattermost chores
+
+**Note:** `brew services start mattermost-helpers` keeps your status online in the background; log in first.
+
+```bash
+brew install maxgfr/tap/mattermost-helpers
+mattermost-helpers login https://mattermost.example.com
+mattermost-helpers read-all
+```
+
 #### [nubes](https://github.com/maxgfr/nubes)
 
 Sync a folder with a GitHub repository you own

@@ -143,6 +143,7 @@ introduces a new one.
 | 14:30 | webslm |
 | 15:30 | pqbox |
 | 16:30 | harn |
+| 17:30 | mattermost-helpers |
 | every 2 h at :45 | crible |
 
 All formulas have an update workflow — never leave one manually updated
@@ -373,6 +374,12 @@ workflow reads the current tag from `url`. The formula test is offline:
 `--version` against the tag, `--help`, and `validate` on the bundled example
 annonce. `caveats` name the Chromium-based browser (Chrome or Brave) the
 scraper and CDP commands drive, and point to `npx skills add maxgfr/leboncoin-cdp`.
+
+Note for mattermost-helpers: a single bash script like github-helpers (bash 3.2,
+so no `bash` dependency). It has a `service` block: `brew services start` runs
+`mattermost-helpers keep-online`, which needs a saved login. `server-backup` and
+`server-cleanup` need `pg_dump` and `psql`, only on a Mattermost server, so they
+are not dependencies. The formula test is offline.
 
 ## Conventions
 - Workflow files: `update-<formula-name>.yml`
