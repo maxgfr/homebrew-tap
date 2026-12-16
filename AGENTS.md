@@ -379,7 +379,8 @@ Note for mattermost-helpers: a single bash script like github-helpers (bash 3.2,
 so no `bash` dependency). It has a `service` block: `brew services start` runs
 `mattermost-helpers keep-online`, which needs a saved login. `server-backup` and
 `server-cleanup` need `pg_dump` and `psql`, only on a Mattermost server, so they
-are not dependencies. The formula test is offline.
+are not dependencies. The script generates its own bash and zsh completions. The
+formula test is offline.
 
 ## Conventions
 - Workflow files: `update-<formula-name>.yml`

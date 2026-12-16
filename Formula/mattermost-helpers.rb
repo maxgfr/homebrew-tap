@@ -1,14 +1,15 @@
 class MattermostHelpers < Formula
   desc "Mark all as read, bulk-delete messages and run other Mattermost chores"
   homepage "https://github.com/maxgfr/mattermost-helpers"
-  url "https://github.com/maxgfr/mattermost-helpers/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "66ee626a5e699451e471f6680d3a4155332c1d8f3c121c21c433e6d236765d56"
+  url "https://github.com/maxgfr/mattermost-helpers/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "96d580b518fb78c895a782f34bbbe2180b9ed1fc50f970f6eb97f9cb04bb27b5"
   license "MIT"
 
   depends_on "jq"
 
   def install
     bin.install "script.sh" => "mattermost-helpers"
+    generate_completions_from_executable(bin/"mattermost-helpers", "completion", shells: [:bash, :zsh])
   end
 
   service do
