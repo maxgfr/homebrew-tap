@@ -10,7 +10,7 @@ class LeboncoinCdp < Formula
   def install
     # scripts/leboncoin.mjs is a zero-dependency bundle: no npm install. It finds the
     # bundled example annonce at ../assets/example-annonce, relative to itself.
-    libexec.install "scripts", "assets", "references", "SKILL.md"
+    libexec.install "scripts", "assets"
     env = { PATH: "#{formula_opt_bin("node")}:$PATH" }
     (bin/"leboncoin").write_env_script libexec/"scripts/leboncoin.mjs", env
   end
