@@ -140,7 +140,13 @@ jobs:
 
           git add Formula/nubes.rb
           git commit -m "chore: update nubes to ${{ steps.get_release.outputs.version }}"
-          git push
+          # Many formulas are updated at the same hour: when another one was pushed first, start again from it.
+          for _ in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((RANDOM % 10 + 1))
+            git pull --rebase
+          done
+          exit 1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

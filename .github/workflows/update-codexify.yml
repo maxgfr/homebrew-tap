@@ -88,7 +88,13 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add Formula/codexify.rb
           git commit -m "chore: update codexify to ${{ steps.get_release.outputs.version }}"
-          git push
+          # Many formulas are updated at the same hour: when another one was pushed first, start again from it.
+          for _ in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((RANDOM % 10 + 1))
+            git pull --rebase
+          done
+          exit 1
 
       - name: Summary
         run: |
