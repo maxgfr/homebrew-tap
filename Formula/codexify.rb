@@ -7,25 +7,25 @@ class Codexify < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/codexify/releases/download/v0.4.0/codexify-macos-arm64"
-      sha256 "87dc24573e17af5bb7b5ef2d9a68b9b358ac07abce3c0102e8b9c5700a1dafff"
+      url "https://github.com/maxgfr/codexify/releases/download/v0.5.2/codexify-macos-arm64"
+      sha256 "1d57b11059bdfeb2f30093ce0b708606dac47fe4e3526b077039d143071d3df6"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/codexify/releases/download/v0.4.0/codexify-macos-x64"
-      sha256 "bbe705a4bb8a0b6cff55ae05a3cdf9ca11db330ec7d49d2f2dbea08566dea588"
+      url "https://github.com/maxgfr/codexify/releases/download/v0.5.2/codexify-macos-x64"
+      sha256 "2f912ac918cfadc6b6a7d1f8771597811aee63b89a9f2c2a1b70906973c280f0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/codexify/releases/download/v0.4.0/codexify-linux-arm64"
-      sha256 "e08c7e051215557a0b3d4067595c3139069e95f5b86eb0c912ef8be566809206"
+      url "https://github.com/maxgfr/codexify/releases/download/v0.5.2/codexify-linux-arm64"
+      sha256 "3ca82fc51a520d89b64632694dc145548de97fb03c45c1aa714905bb0618769e"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/codexify/releases/download/v0.4.0/codexify-linux-x64"
-      sha256 "11fee2f213facdfe86de41236f07079088d369074712c19780d78133d9ecc710"
+      url "https://github.com/maxgfr/codexify/releases/download/v0.5.2/codexify-linux-x64"
+      sha256 "cdde6261c8ecf22aa26c2c0e2b1597ffa3121c7933260b69c1cac5d351404d7f"
     end
   end
 
@@ -42,6 +42,6 @@ class Codexify < Formula
   end
 
   test do
-    assert_match "codexify 0.4.0", shell_output("#{bin}/codexify --version")
+    assert_match "codexify 0.5.2", shell_output("#{bin}/codexify --version")
   end
 end
