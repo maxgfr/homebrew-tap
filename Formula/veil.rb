@@ -5,25 +5,25 @@ class Veil < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.6/veil-aarch64-apple-darwin"
-      sha256 "ec220f31cdc304e476a4bddb256e28ee1de605fff422edb1c6a37da6273abb10"
+      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.7/veil-aarch64-apple-darwin"
+      sha256 "2de82fe30573c92df9bbe599dfab1b020e1b7acf854b7b1b46564aded663bf87"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.6/veil-x86_64-apple-darwin"
-      sha256 "d51ef70062f59d0c1e53db7f0ceff75bbeae359486210db9552f09c20028901b"
+      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.7/veil-x86_64-apple-darwin"
+      sha256 "a71f4f18825c9c942d826d32a173843878f5284445361e7a01fd1a2869f340aa"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.6/veil-aarch64-unknown-linux-gnu"
-      sha256 "ccfdadd0681c2f1d6d6bd447427af45a696cc92578b26ba45ea5d8e72d063968"
+      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.7/veil-aarch64-unknown-linux-gnu"
+      sha256 "cd247a6c64a2a2a546cc84445b9648f51f502accaee67592f46d67d16231d156"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.6/veil-x86_64-unknown-linux-gnu"
-      sha256 "f8687e30c695a6c9e2d76308c10498c243cf9e70b6b69b72d943f41e111f1f48"
+      url "https://github.com/maxgfr/veil/releases/download/cli-v1.1.7/veil-x86_64-unknown-linux-gnu"
+      sha256 "57593e7b8fa528ae8879821891aaef841ec00cfd94596a2c70e1831a9aab7840"
     end
   end
 
