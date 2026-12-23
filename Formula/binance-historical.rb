@@ -6,19 +6,19 @@ class BinanceHistorical < Formula
   on_macos do
     on_arm do
       url "https://github.com/maxgfr/binance-historical/releases/download/v2.2.2/binance-historical-macos-arm64"
-      sha256 "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+      sha256 "3201deb157772da25123f709a354db1cb6fe1975297234d1fddee14724b99f2d"
     end
 
     on_intel do
       url "https://github.com/maxgfr/binance-historical/releases/download/v2.2.2/binance-historical-macos-x64"
-      sha256 "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+      sha256 "f4e4dc8f00e482b0c75f7ab8f9af92c17958dbbb9a8c88889944ab8a572dc401"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/maxgfr/binance-historical/releases/download/v2.2.2/binance-historical-linux-x64"
-      sha256 "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+      sha256 "ef7fcbbb3ac92e3d2ba450a64a372ee7d2545a16a587d501d722355eefdefec2"
     end
   end
 
