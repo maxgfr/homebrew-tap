@@ -1,8 +1,8 @@
 class RatioMaster < Formula
   desc "Manage torrent ratios by sending real HTTP announce requests to trackers"
   homepage "https://github.com/maxgfr/ratio-master"
-  url "https://github.com/maxgfr/ratio-master/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "92798606ac31010220c4e7ab37203b9db4a66099b0d2e80301aacfdf8bddc42a"
+  url "https://github.com/maxgfr/ratio-master/archive/refs/tags/v1.3.3.tar.gz"
+  sha256 "20ae84588fa842f3e0c88da421867ecb4ebbfd924f9f380d77fe23442b6c1fbb"
   license "MIT"
 
   def install
