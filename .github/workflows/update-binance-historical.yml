@@ -40,21 +40,21 @@ jobs:
 
           # Download macOS ARM64 binary
           echo "Downloading macOS ARM64 binary..."
-          curl -L -o binance-macos-arm64 "${BASE_URL}/binance-historical-macos-arm64"
+          curl -fL -o binance-macos-arm64 "${BASE_URL}/binance-historical-macos-arm64"
           SHA_MACOS_ARM64=$(sha256sum binance-macos-arm64 | awk '{print $1}')
           echo "sha_macos_arm64=$SHA_MACOS_ARM64" >> $GITHUB_OUTPUT
           echo "macOS ARM64 SHA256: $SHA_MACOS_ARM64"
 
           # Download macOS x64 binary
           echo "Downloading macOS x64 binary..."
-          curl -L -o binance-macos-x64 "${BASE_URL}/binance-historical-macos-x64"
+          curl -fL -o binance-macos-x64 "${BASE_URL}/binance-historical-macos-x64"
           SHA_MACOS_X64=$(sha256sum binance-macos-x64 | awk '{print $1}')
           echo "sha_macos_x64=$SHA_MACOS_X64" >> $GITHUB_OUTPUT
           echo "macOS x64 SHA256: $SHA_MACOS_X64"
 
           # Download Linux x64 binary
           echo "Downloading Linux x64 binary..."
-          curl -L -o binance-linux-x64 "${BASE_URL}/binance-historical-linux-x64"
+          curl -fL -o binance-linux-x64 "${BASE_URL}/binance-historical-linux-x64"
           SHA_LINUX_X64=$(sha256sum binance-linux-x64 | awk '{print $1}')
           echo "sha_linux_x64=$SHA_LINUX_X64" >> $GITHUB_OUTPUT
           echo "Linux x64 SHA256: $SHA_LINUX_X64"

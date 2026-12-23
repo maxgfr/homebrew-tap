@@ -61,7 +61,7 @@ jobs:
         id: calculate_sha
         if: steps.check_update.outputs.needs_update == 'true'
         run: |
-          curl -L -o package.tar.gz "${{ steps.get_release.outputs.url }}"
+          curl -fL -o package.tar.gz "${{ steps.get_release.outputs.url }}"
           SHA256=$(sha256sum package.tar.gz | awk '{print $1}')
           echo "sha256=$SHA256" >> $GITHUB_OUTPUT
           echo "SHA256: $SHA256"

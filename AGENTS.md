@@ -46,6 +46,8 @@ Create `.github/workflows/update-<name>.yml` with:
 - Cron schedule (pick a free UTC hour slot, check existing workflows)
 - `workflow_dispatch` for manual trigger
 - Steps: get latest release, download binaries, calculate SHA256, check if update needed, update formula, commit & push
+- Download with `curl -fL`, never `curl -L`: a release can exist minutes or hours before its
+  files, and without `-f` the checksum of the "Not Found" page ends up in the formula
 - Use `GHTOKEN` secret for GitHub API calls
 - Use `GITHUB_TOKEN` for git push
 - Pin every action to a full commit SHA with its version as a comment, copied from
