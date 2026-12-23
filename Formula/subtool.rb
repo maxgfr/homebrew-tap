@@ -1,8 +1,8 @@
 class Subtool < Formula
   desc "Download, translate, sync and fix subtitles"
   homepage "https://github.com/maxgfr/subtool"
-  url "https://github.com/maxgfr/subtool/archive/refs/tags/v1.21.6.tar.gz"
-  sha256 "cf6b32bb7141fd6b6a67d40a239bba09649a0e41617c208f345e076306ac59a2"
+  url "https://github.com/maxgfr/subtool/archive/refs/tags/v1.21.7.tar.gz"
+  sha256 "9bc402eb9d2118e6fbcc16819c230a4238da7cf31866618453a2d4940fd6d3d0"
   license "MIT"
 
   depends_on "curl"
