@@ -1,8 +1,8 @@
 class ClaudeCodeSwitch < Formula
   desc "Switch Claude Code between Anthropic, OpenRouter and other API providers"
   homepage "https://github.com/maxgfr/claude-code-switch"
-  url "https://github.com/maxgfr/claude-code-switch/archive/refs/tags/v1.18.0.tar.gz"
-  sha256 "6225a9edc3a870b0f99d39f4fd3aada2cf3160d14ea7f8c44a99803e580e86fd"
+  url "https://github.com/maxgfr/claude-code-switch/archive/refs/tags/v1.19.0.tar.gz"
+  sha256 "42bcbeb7f21aaa8078a2e00ef29423f27713660ae423dac4123afe843abcfded"
   license "MIT"
 
   # Needed by `ccs notify` (desktop notifications)
