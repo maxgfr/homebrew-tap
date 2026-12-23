@@ -5,25 +5,25 @@ class Nuee < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/nuee/releases/download/v0.10.5/nuee-aarch64-apple-darwin"
-      sha256 "5d40d193bf300b9a840b803cb4bd68340674d162c2b925d1d95f8fdbd04c07eb"
+      url "https://github.com/maxgfr/nuee/releases/download/v0.11.0/nuee-aarch64-apple-darwin"
+      sha256 "50ad3abbdef519a214c7682dba39e86a6bc6ae14fadbc12a9c72898683d53317"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/nuee/releases/download/v0.10.5/nuee-x86_64-apple-darwin"
-      sha256 "0287ae890e5b09adc88e4591e81ca96cad4056e12f8a813dbd1d5519b1239bec"
+      url "https://github.com/maxgfr/nuee/releases/download/v0.11.0/nuee-x86_64-apple-darwin"
+      sha256 "35c4c73fb8956a06940da843e12baad9e69aef33cb9fc53b48537ce0f1c7d812"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/nuee/releases/download/v0.10.5/nuee-aarch64-unknown-linux-gnu"
-      sha256 "90ced73341de029c5699e210cd41d2485323680fe569ee93372f1d948dac3acf"
+      url "https://github.com/maxgfr/nuee/releases/download/v0.11.0/nuee-aarch64-unknown-linux-gnu"
+      sha256 "e85148e582b530df9918b214669f27bc41743e20ee9b1556505fafc502402230"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/nuee/releases/download/v0.10.5/nuee-x86_64-unknown-linux-gnu"
-      sha256 "4637ec8b38c963c87c4ad84e329400f975b2152de8926bc8edc383cfa40a70c2"
+      url "https://github.com/maxgfr/nuee/releases/download/v0.11.0/nuee-x86_64-unknown-linux-gnu"
+      sha256 "065d97199b7d08b588c0c57075dbe978aa62cdcde8a87bb89f0614d3b4dfe985"
     end
   end
 
