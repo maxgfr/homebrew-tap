@@ -1,8 +1,8 @@
 class CopyablePdf < Formula
   desc "Make PDF text copyable by adding a Tesseract OCR layer"
   homepage "https://github.com/maxgfr/copyable-pdf"
-  url "https://github.com/maxgfr/copyable-pdf/archive/refs/tags/v4.0.0.tar.gz"
-  sha256 "8d7ced17382af4a6959cb395c93218e57036bd967cdde233117961b64b1fff5b"
+  url "https://github.com/maxgfr/copyable-pdf/archive/refs/tags/v4.0.2.tar.gz"
+  sha256 "1d0b0199575a2a628698459c599344f570df40658c9141c297f9c1b130db24b7"
   license "MIT"
 
   # uv builds the OCR engine (PaddleOCR's models via RapidOCR); qpdf is for
