@@ -5,25 +5,25 @@ class Webslm < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/webslm/releases/download/v0.20.2/webslm-aarch64-apple-darwin"
-      sha256 "941521186b0952a6f068d7baf9f64f313120e59023ac7e3d922cf042503f6c40"
+      url "https://github.com/maxgfr/webslm/releases/download/v0.20.3/webslm-aarch64-apple-darwin"
+      sha256 "17343c285b117ccf613758570c80e43200204c848adf3fb5945c99fc37b38611"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/webslm/releases/download/v0.20.2/webslm-x86_64-apple-darwin"
-      sha256 "c2934597ee2497a77286c4ac145475a18379371801a085cb1333c288f07799aa"
+      url "https://github.com/maxgfr/webslm/releases/download/v0.20.3/webslm-x86_64-apple-darwin"
+      sha256 "22f317d066e88007502498aaed43d39d212d52fcfbffe68904456c632529e370"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/webslm/releases/download/v0.20.2/webslm-aarch64-unknown-linux-gnu"
-      sha256 "d82d81306a6068addae8ff1b4e8c85832cf6debb104f2162a30cbe138c9547bc"
+      url "https://github.com/maxgfr/webslm/releases/download/v0.20.3/webslm-aarch64-unknown-linux-gnu"
+      sha256 "28b93f811b374ffcb68f3acef215bf977ec4482f89eea86c0faa7589f4dc7378"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/webslm/releases/download/v0.20.2/webslm-x86_64-unknown-linux-gnu"
-      sha256 "2f3e64a973d0b8d1102040da0d5a43bf932fc291bb4700428d439e5ee91cbeab"
+      url "https://github.com/maxgfr/webslm/releases/download/v0.20.3/webslm-x86_64-unknown-linux-gnu"
+      sha256 "551e24434a5259a4b8ca5d5a17541a415f517a79390da40d96a6991d1cb77473"
     end
   end
 
