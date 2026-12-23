@@ -1,8 +1,8 @@
 class GithubHelpers < Formula
   desc "Bulk-unstar repos, clone whole orgs and run other GitHub maintenance tasks"
   homepage "https://github.com/maxgfr/github-helpers"
-  url "https://github.com/maxgfr/github-helpers/archive/refs/tags/v1.10.4.tar.gz"
-  sha256 "52a9ec6c73e7f0bccf2f096b780943089e6ac5013eccc9cbf5bf409b7acd3ba9"
+  url "https://github.com/maxgfr/github-helpers/archive/refs/tags/v1.10.5.tar.gz"
+  sha256 "597217aa8110f9c88658b71003ec25d64500747b5db07f1824f99dd8f98f26e2"
   license "MIT"
 
   depends_on "gh"
