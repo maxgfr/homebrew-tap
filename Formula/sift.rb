@@ -5,25 +5,25 @@ class Sift < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/sift/releases/download/v0.9.0/sift-macos-arm64"
-      sha256 "b5a324a81c55a834055cff4931b4c74d4377d892b01de212b7e8034e35764831"
+      url "https://github.com/maxgfr/sift/releases/download/v0.10.0/sift-macos-arm64"
+      sha256 "ad1ab6a289f76f34e03c374a458249f2f3b12248e6a361bdd265c0494fc02305"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/sift/releases/download/v0.9.0/sift-macos-x64"
-      sha256 "c7340ed9e77bdb226a84ed1fab17302585c7418a1fc1e384414642cdb3ef0654"
+      url "https://github.com/maxgfr/sift/releases/download/v0.10.0/sift-macos-x64"
+      sha256 "ed2b13ed6fbd2b8163d64de303c7d336b81f901785097e8caf3557ead668c274"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/sift/releases/download/v0.9.0/sift-linux-arm64"
-      sha256 "d6fb28e26a0dc3d9fefa85946f9716b5906ad2d3275df2cad2f677166b42b0f1"
+      url "https://github.com/maxgfr/sift/releases/download/v0.10.0/sift-linux-arm64"
+      sha256 "c117ad02fba6c2e582ea587d76b0feb10b2b0f49b86d70dea5bd6c626f61b04c"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/sift/releases/download/v0.9.0/sift-linux-x64"
-      sha256 "1de10e53d9a5b2c8cc30573a49ea97abe49eea9b3d13379599133e9549812b11"
+      url "https://github.com/maxgfr/sift/releases/download/v0.10.0/sift-linux-x64"
+      sha256 "c1df28a7e7ee748697fc63bd69ebc8db77daeaaeb41f9357fc6f2148e87c7e10"
     end
   end
 
