@@ -1,8 +1,8 @@
 class Crible < Formula
   desc "Screen stocks on fundamentals with a self-hosted CLI, API and MCP server"
   homepage "https://github.com/maxgfr/crible"
-  url "https://github.com/maxgfr/crible/archive/refs/tags/v0.19.4.tar.gz"
-  sha256 "2ee14186e227fcebea1f3fe2a78cbec52a64d2f67a422aaad797b1c90d8283a9"
+  url "https://github.com/maxgfr/crible/archive/refs/tags/v0.19.7.tar.gz"
+  sha256 "91b06a508717abb674a055e1e6ad0596814bd98e016cbae32e3603950d150401"
   license "MIT"
 
   # crible is Python (DuckDB, pyarrow, pandas): uv builds its environment from
