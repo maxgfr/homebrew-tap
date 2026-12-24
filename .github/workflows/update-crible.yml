@@ -26,7 +26,7 @@ jobs:
           # NOT releases/latest: the crible repo also publishes the rolling
           # data-latest release (its dataset), which is not a CLI tag.
           RELEASE_DATA=$(curl -s -H "Authorization: token $GH_TOKEN" https://api.github.com/repos/maxgfr/crible/releases)
-          TAG=$(echo "$RELEASE_DATA" | jq -r '[.[] | select(.tag_name | test("^v[0-9]")) | .tag_name] | first')
+          TAG=$(echo "$RELEASE_DATA" | jq -r '[.[] | select(.draft == false and .prerelease == false and (.tag_name | test("^v[0-9]"))) | .tag_name] | first')
 
           if [ -z "$TAG" ] || [ "$TAG" == "null" ]; then
             echo "No release found"

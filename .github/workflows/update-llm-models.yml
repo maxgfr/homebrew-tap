@@ -24,7 +24,7 @@ jobs:
           # llm-connect library as llm-connect-v* releases, which carry no
           # llm-models binary.
           RELEASE_DATA=$(curl -s -H "Authorization: token $GH_TOKEN" https://api.github.com/repos/maxgfr/llm-models/releases)
-          VERSION=$(echo "$RELEASE_DATA" | jq -r '[.[] | select(.tag_name | test("^v[0-9]")) | .tag_name] | first')
+          VERSION=$(echo "$RELEASE_DATA" | jq -r '[.[] | select(.draft == false and .prerelease == false and (.tag_name | test("^v[0-9]"))) | .tag_name] | first')
 
           if [ -z "$VERSION" ] || [ "$VERSION" == "null" ]; then
             echo "No release found"
