@@ -5,25 +5,25 @@ class Scopelet < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.0/scopelet-aarch64-apple-darwin"
-      sha256 "c07babdac45fefa15a628aecdb220f61def68b0f84665c6a0b7e84b42d607652"
+      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.1/scopelet-aarch64-apple-darwin"
+      sha256 "31830adbec4be17433e66f7054f981f1a17cf4db1caa026c74d3159f464fa54a"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.0/scopelet-x86_64-apple-darwin"
-      sha256 "d8d6a94733cd8eb3570e35768bfc26c0a854278a03259d5948ae02ab65e4a7ab"
+      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.1/scopelet-x86_64-apple-darwin"
+      sha256 "3c56934fce4be61bc3b32ecd5921dc37c45301aa3af75536fe19862714af7463"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.0/scopelet-aarch64-unknown-linux-gnu"
-      sha256 "d0064a25979e5990f52b1ee27b4680a86808d32aaefd44ede7a6bda002097314"
+      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.1/scopelet-aarch64-unknown-linux-gnu"
+      sha256 "b405f24a651eb5a40ad768bd91909e393d33e081b3e7bda9131799485b4c3986"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.0/scopelet-x86_64-unknown-linux-gnu"
-      sha256 "798a03ef1c0f588c4df01d6f7b667cd1fb36aaa5d3aea724f34cac0cd00c22f7"
+      url "https://github.com/maxgfr/scopelet/releases/download/v1.3.1/scopelet-x86_64-unknown-linux-gnu"
+      sha256 "5e6e9f9c2fcdbe22d28982aef166e79fcd2c731cc7b9256329d14362828f6dc5"
     end
   end
 
