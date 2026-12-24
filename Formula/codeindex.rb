@@ -1,8 +1,8 @@
 class Codeindex < Formula
   desc "Index the symbols, imports, callers and link graph of a repo, with MCP server"
   homepage "https://github.com/maxgfr/codeindex"
-  url "https://github.com/maxgfr/codeindex/archive/refs/tags/v2.32.7.tar.gz"
-  sha256 "9ef0611aaa1f12d86492de554b5622a704e6ff89833d17ad111ac3ddeaf7cf40"
+  url "https://github.com/maxgfr/codeindex/archive/refs/tags/v2.32.11.tar.gz"
+  sha256 "3f4ab722803161dc4770451c36a967edc3fd1f2679f648d7b55f23ac66c49df7"
   license "MIT"
 
   depends_on "node"
