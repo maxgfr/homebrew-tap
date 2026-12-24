@@ -5,40 +5,40 @@ class Rshc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/rshc/releases/download/v1.7.1/rshc-macos-arm64"
-      sha256 "01e47e8714c3c91ac64b731b6a3e548ee124ccd1a9034f88821a72f4695726bc"
+      url "https://github.com/maxgfr/rshc/releases/download/v1.7.2/rshc-macos-arm64"
+      sha256 "735550efbf20aa33f8324ec588d7b2537a9aec7c851a9289e1b6af50eb1729cf"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/rshc/releases/download/v1.7.1/rshc-macos-x64"
-      sha256 "50edf18648e9d8e35cab835f88e012de4f9b70b81ef9205fe2959c697bbb8d26"
+      url "https://github.com/maxgfr/rshc/releases/download/v1.7.2/rshc-macos-x64"
+      sha256 "94c3b9cf7ee2780c12801177db270028a17995e3a999c9fa92d7e903de0812cc"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/maxgfr/rshc/releases/download/v1.7.1/rshc-linux-x64"
-      sha256 "cca6fcb9b7b8b9848f158afa541450fadc5e5cf8a2b3a8b3fe8ee3495698b123"
+      url "https://github.com/maxgfr/rshc/releases/download/v1.7.2/rshc-linux-x64"
+      sha256 "1cd9d1298c6d4cae041e58cad1cbc2fa618bcb1174fbfc020d7addbba447cd81"
     end
   end
 
   resource "rshc-runner" do
     on_macos do
       on_arm do
-        url "https://github.com/maxgfr/rshc/releases/download/v1.7.1/rshc-runner-macos-arm64"
-        sha256 "657547690c09095edd7b8da1bfbdcd5f0db8142efbeb3c0b6fca0da65442126b"
+        url "https://github.com/maxgfr/rshc/releases/download/v1.7.2/rshc-runner-macos-arm64"
+        sha256 "6e956473b9f30311de9dd97d1f92375d0fc7482d80e9557fd9a6981268f90fe5"
       end
 
       on_intel do
-        url "https://github.com/maxgfr/rshc/releases/download/v1.7.1/rshc-runner-macos-x64"
-        sha256 "80339877fb5c78fe7598b1b5bd8c199cb6f67fbaf00b627d469b29ec7e470e3b"
+        url "https://github.com/maxgfr/rshc/releases/download/v1.7.2/rshc-runner-macos-x64"
+        sha256 "fd4e80ced84b8730b7170a11d3c156aa7f018a100e1b489b0e0771c860d2107f"
       end
     end
 
     on_linux do
       on_intel do
-        url "https://github.com/maxgfr/rshc/releases/download/v1.7.1/rshc-runner-linux-x64"
-        sha256 "5ad5338825b2c272976df15141fd5955ef626e2db85d7472c319fa808f6b3e70"
+        url "https://github.com/maxgfr/rshc/releases/download/v1.7.2/rshc-runner-linux-x64"
+        sha256 "e0e6f03a49fc2f66e77507f7f0e45b178e54c8eb7c425a49cf6849e2c594da8e"
       end
     end
   end
