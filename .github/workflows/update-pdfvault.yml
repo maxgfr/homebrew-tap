@@ -29,6 +29,12 @@ jobs:
             exit 1
           fi
 
+          # The tag goes into the scripts below and into the formula: only a plain version gets through.
+          if ! [[ "$VERSION" =~ ^(cli-)?v?[0-9][0-9A-Za-z.+-]*$ ]]; then
+            echo "Not a version: $VERSION"
+            exit 1
+          fi
+
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Latest version: $VERSION"
 
