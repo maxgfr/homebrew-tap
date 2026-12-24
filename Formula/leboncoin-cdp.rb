@@ -1,8 +1,8 @@
 class LeboncoinCdp < Formula
   desc "Manage Leboncoin listings from markdown and publish them via your browser"
   homepage "https://github.com/maxgfr/leboncoin-cdp"
-  url "https://github.com/maxgfr/leboncoin-cdp/archive/refs/tags/v1.7.6.tar.gz"
-  sha256 "2a636d38dcb9fa9b401b23403711319ccedc7e6e8f30a19e0f47073d62120f46"
+  url "https://github.com/maxgfr/leboncoin-cdp/archive/refs/tags/v1.7.8.tar.gz"
+  sha256 "1f9f87cbf3b6e12e7e6ca809f7b7df9f87b1d238389cb889e850578ab8b634dd"
   license "MIT"
 
   depends_on "node"
