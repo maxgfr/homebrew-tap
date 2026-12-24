@@ -5,25 +5,25 @@ class Nubes < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.0/nubes-aarch64-apple-darwin"
-      sha256 "1484680392f3a2f5d1c46056a70d85e3809befc52e978ead2c32810a2766bf9a"
+      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.1/nubes-aarch64-apple-darwin"
+      sha256 "0566ed3f6036b6cc52b6b87a856375b5374e522c4375d0f0e7a70284b35e7cca"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.0/nubes-x86_64-apple-darwin"
-      sha256 "0f10f64ad2637ab58a83490153148bc7b18ef7a0da4e6a66ec64bceed21bd922"
+      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.1/nubes-x86_64-apple-darwin"
+      sha256 "71569a7b22fd1d715c2765c8624619bbde5920492529d2472c4eadb3a48cd94e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.0/nubes-aarch64-unknown-linux-gnu"
-      sha256 "619d73bb3c4d6a629205a55e1c5e20f3e96b248312d5693c3fb8763e66ee7474"
+      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.1/nubes-aarch64-unknown-linux-gnu"
+      sha256 "ff620fe42d8b87465eccabf0ff3eaaf01a8dcde51789319210fc91db12ba0053"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.0/nubes-x86_64-unknown-linux-gnu"
-      sha256 "862c392ff74303c37c3c81a322265f8d6ef3053b7df5ce5305d0b6f42448a913"
+      url "https://github.com/maxgfr/nubes/releases/download/cli-v2.1.1/nubes-x86_64-unknown-linux-gnu"
+      sha256 "a2e194a104ac15287d3b40705374e005df57fa0b7b47346adec0e4c7ec8a647a"
     end
   end
 
