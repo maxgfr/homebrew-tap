@@ -1,8 +1,8 @@
 class MattermostHelpers < Formula
   desc "Mark all as read, bulk-delete messages and run other Mattermost chores"
   homepage "https://github.com/maxgfr/mattermost-helpers"
-  url "https://github.com/maxgfr/mattermost-helpers/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "560b2bb88499117de4a98deb3eab393a5b8ccc28c68ba3318c947a22888901fc"
+  url "https://github.com/maxgfr/mattermost-helpers/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "3c1835c3aa3739a9e4d57acc4fc0e313c3b356a36186dd42d5bbabc8df7d2ca8"
   license "MIT"
 
   depends_on "jq"
