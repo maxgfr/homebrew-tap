@@ -1,8 +1,8 @@
 class DbSchemaToolkit < Formula
   desc "Parse, export and analyze database schemas from the terminal"
   homepage "https://github.com/maxgfr/db-schema-viewer"
-  url "https://registry.npmjs.org/db-schema-toolkit/-/db-schema-toolkit-3.2.3.tgz"
-  sha256 "99e8c7c8b8ebf62d36441b267bff2deda26c6818ae22d0fd7bce03d236efd742"
+  url "https://registry.npmjs.org/db-schema-toolkit/-/db-schema-toolkit-3.2.6.tgz"
+  sha256 "dc57e752152e2ed64ec241d0e4fbce8cfd419e859d0ac629f550c8d48e13b21f"
   license "MIT"
 
   depends_on "node"
