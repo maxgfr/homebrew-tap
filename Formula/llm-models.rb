@@ -5,25 +5,25 @@ class LlmModels < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.8/llm-models-macos-arm64"
-      sha256 "8a4c07bba399afe75a7a50a03bc4ff5faed24a3e9327a2e305e0c3514a1a7293"
+      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.10/llm-models-macos-arm64"
+      sha256 "235966edeb968f2a3493b4bbf5b184d56a35f582dc23e9587034ce1b5b4af565"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.8/llm-models-macos-x64"
-      sha256 "b2f0048e946964c02b52a9bd6004b901d05d35713a6acf0bb77f654a62a914f8"
+      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.10/llm-models-macos-x64"
+      sha256 "8c4efdcb014bfa68f496ca58f1b77e9bd4a95d40ff2e7a71185e83423b591321"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.8/llm-models-linux-arm64"
-      sha256 "e15b80d03780708730f0c538f92d23e5d289291915f768bb7b48135e01f11d8f"
+      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.10/llm-models-linux-arm64"
+      sha256 "1e75fd115a826f86f3a27d27f7042a46d6aea248beaeb72fcbf5614fccbbb7cf"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.8/llm-models-linux-x64"
-      sha256 "bd6397011fca1e303836e923d62b6ca049836d4f90fe1076d42a9a7d856fc777"
+      url "https://github.com/maxgfr/llm-models/releases/download/v1.16.10/llm-models-linux-x64"
+      sha256 "484def5441f9dd9b86664e3c0a5effc642cc8027f9217c61864e8da864bf5821"
     end
   end
 
