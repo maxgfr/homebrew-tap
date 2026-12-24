@@ -536,6 +536,9 @@ leboncoin publish my-bike                 # stops on the final review, you submi
 
 ## Uninstalling
 
+Homebrew keeps a tap while one of its formulae is installed, so uninstall those first:
+
 ```bash
+brew uninstall maxgfr/tap/<formula>
 brew untap maxgfr/tap
 ```
