@@ -28,6 +28,11 @@ class Crible < Formula
       stamp="$venv/.crible-#{version}"
       if [[ ! -f "$stamp" ]]; then
         mkdir -p "$home"
+        # Waiting for the lock would never end where it cannot be made.
+        if [[ ! -w "$home" ]]; then
+          echo "crible: cannot build its environment, $home is not writable (set CRIBLE_HOME to a folder of yours)" >&2
+          exit 1
+        fi
         lock="$home/.lock"
         # One build at a time: crible is often started by several processes at once.
         # A lock left over by a killed build (older than 15 minutes) is taken over.
