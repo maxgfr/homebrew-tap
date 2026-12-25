@@ -542,3 +542,7 @@ Homebrew keeps a tap while one of its formulae is installed, so uninstall those 
 brew uninstall maxgfr/tap/<formula>
 brew untap maxgfr/tap
 ```
+
+## License
+
+[MIT](LICENSE)
