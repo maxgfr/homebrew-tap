@@ -1,8 +1,8 @@
 class GitPilot < Formula
   desc "Automate git with AI-written commits, conflict resolution and auto-rebase"
   homepage "https://github.com/maxgfr/git-pilot"
-  url "https://github.com/maxgfr/git-pilot/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "2fdbb368523db2a241738a9edc2437d2d3d7649d3768f83897e0e3a130c0f134"
+  url "https://github.com/maxgfr/git-pilot/archive/refs/tags/v2.3.3.tar.gz"
+  sha256 "c2ecee6562848f98963f929393cc4e58a0e9cc93f4001ebd2734529e0376291b"
   license "MIT"
 
   depends_on "curl"
