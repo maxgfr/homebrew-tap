@@ -197,7 +197,7 @@ github-helpers --help
 
 Read and write the encrypted Aparté AI chat format from the terminal
 
-**Web app:** <https://maxgfr.github.io/aparte/>
+**Web app:** <https://aparte.maxgfr.fr/>
 
 ```bash
 brew install maxgfr/tap/aparte
@@ -209,7 +209,7 @@ aparte doctor                                 # this machine and the directories
 
 Chat and transfer files with post-quantum end-to-end encryption
 
-**Web app:** <https://maxgfr.github.io/hush/>
+**Web app:** <https://hush.maxgfr.fr/>
 
 **Note:** homebrew-cask has an unrelated `hush` app, so install this one by its full name.
 
@@ -217,7 +217,7 @@ Chat and transfer files with post-quantum end-to-end encryption
 brew install maxgfr/tap/hush
 hush chat                                     # prints a link and a QR code, then chat (/ok to confirm the emojis)
 hush send report.pdf                          # exits once the file is delivered
-hush receive 'https://maxgfr.github.io/hush/#…' --out ~/Downloads
+hush receive 'https://hush.maxgfr.fr/#…' --out ~/Downloads
 hush backup inspect hush-backup.hush
 ```
 
@@ -237,7 +237,7 @@ mattermost-helpers read-all
 
 Sync a folder with a GitHub repository you own
 
-**Web app:** <https://maxgfr.github.io/nubes/>
+**Web app:** <https://nubes.maxgfr.fr/>
 
 ```bash
 brew install maxgfr/tap/nubes
@@ -251,12 +251,12 @@ nubes log notes.md && nubes restore notes.md --at <commit>
 
 Share compute, files and hosting over a private short-lived cloud from one link
 
-**Web app:** <https://maxgfr.github.io/nuee/>
+**Web app:** <https://nuee.maxgfr.fr/>
 
 ```bash
 brew install maxgfr/tap/nuee
 nuee share ./photos                           # prints a link, encrypted, until Ctrl-C
-nuee get 'https://maxgfr.github.io/nuee/#…'
+nuee get 'https://nuee.maxgfr.fr/#…'
 nuee selftest                                 # offline self-check
 ```
 
@@ -264,7 +264,7 @@ nuee selftest                                 # offline self-check
 
 Generate 2FA codes in the terminal and browser from one encrypted synced vault
 
-**Web app:** <https://maxgfr.github.io/otpx/>
+**Web app:** <https://otpx.maxgfr.fr/>
 
 ```bash
 brew install maxgfr/tap/otpx
@@ -294,12 +294,12 @@ pqbox selftest                                # offline self-check
 
 Transfer files and chat peer-to-peer with end-to-end encryption in Veil rooms
 
-**Web app:** <https://maxgfr.github.io/veil/>
+**Web app:** <https://veil.maxgfr.fr/>
 
 ```bash
 brew install maxgfr/tap/veil
 veil send report.pdf                          # prints a room link and a QR code
-veil receive 'https://maxgfr.github.io/veil/#…' --out ~/Downloads
+veil receive 'https://veil.maxgfr.fr/#…' --out ~/Downloads
 ```
 
 ### PDF, image and video
@@ -317,7 +317,7 @@ copyable-pdf --help
 
 Decrypt, check and repair recordings from the obscura web studio
 
-**Web app:** <https://maxgfr.github.io/obscura/>
+**Web app:** <https://obscura.maxgfr.fr/>
 
 **Note:** homebrew-core has an unrelated `obscura` (a headless browser), so install this one by its full name.
 
@@ -332,7 +332,7 @@ obscura selftest                                     # offline self-check
 
 Compress, merge, split, OCR, protect and convert PDFs and images locally
 
-**Web app:** <https://maxgfr.github.io/pdfvault/>
+**Web app:** <https://pdfvault.maxgfr.fr/>
 
 ```bash
 brew install maxgfr/tap/pdfvault
@@ -345,7 +345,7 @@ npx skills add maxgfr/pdfvault                 # the agent skill, for any agent 
 
 Compress, convert, resize and strip GPS from photos locally, with AI tools
 
-**Web app:** <https://maxgfr.github.io/pixvault/>
+**Web app:** <https://pixvault.maxgfr.fr/>
 
 **Note:** AI models download once, verified by SHA-256.
 
@@ -391,7 +391,7 @@ troupe doctor && troupe open
 
 Transcribe and edit video and audio locally with Parakeet, Canary and ffmpeg
 
-**Web app:** <https://maxgfr.github.io/verbatim/>
+**Web app:** <https://verbatim.maxgfr.fr/>
 
 ```bash
 brew install maxgfr/tap/verbatim
