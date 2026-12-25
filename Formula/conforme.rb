@@ -5,25 +5,25 @@ class Conforme < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/conforme/releases/download/v6.0.6/conforme-macos-arm64"
-      sha256 "926cc57ca3ec6a662224f28e9223e736f828cf205dc07f8a4e40440282335d65"
+      url "https://github.com/maxgfr/conforme/releases/download/v6.0.7/conforme-macos-arm64"
+      sha256 "cc9167e19824aefa9e85a784b02da374ae9ccbb779bac80ed42bcfb423d81eb3"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/conforme/releases/download/v6.0.6/conforme-macos-x64"
-      sha256 "e26952d72f8e071d2133f455c8a2f66d28f8a17cbbfd5074c948bc72ff52518b"
+      url "https://github.com/maxgfr/conforme/releases/download/v6.0.7/conforme-macos-x64"
+      sha256 "118b70306c047aafa605ec1aa9235a5359ce620e425928b0c4fd0df1ddcc362e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/conforme/releases/download/v6.0.6/conforme-linux-arm64"
-      sha256 "a657c314a3df3893475df402a187c38ee2a2ac4c96833e6136d267166eea28c0"
+      url "https://github.com/maxgfr/conforme/releases/download/v6.0.7/conforme-linux-arm64"
+      sha256 "e58e0b3341b7b4c93ecefeb04013de680febb6ceabcaf81c9bde5d5408c927ea"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/conforme/releases/download/v6.0.6/conforme-linux-x64"
-      sha256 "729e880d40c513bc7d4a4d0ffe06e2a629b4c42bc79a311d9cc0775d061c8c5f"
+      url "https://github.com/maxgfr/conforme/releases/download/v6.0.7/conforme-linux-x64"
+      sha256 "fd037ea9b4f747d8676d9a5b3b6b7e51360357973c5d18390dc1f8cf50a18efb"
     end
   end
 
