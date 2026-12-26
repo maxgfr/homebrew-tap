@@ -5,25 +5,25 @@ class Otpx < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/otpx/releases/download/v0.5.1/otpx-aarch64-apple-darwin"
-      sha256 "7a5692ca32e9a0dade2ebf7c7c54d2b286b3c562758aa28d4b0052d7ca0e1d64"
+      url "https://github.com/maxgfr/otpx/releases/download/v0.5.2/otpx-aarch64-apple-darwin"
+      sha256 "e71b5d69855c7bded410912f0ae32732cd2088cc3fa5ad259b68e7c777b3d669"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/otpx/releases/download/v0.5.1/otpx-x86_64-apple-darwin"
-      sha256 "cab2377c6d9e6a411d614a947f27c33dc16541d3bb07d7de306ce6413e405660"
+      url "https://github.com/maxgfr/otpx/releases/download/v0.5.2/otpx-x86_64-apple-darwin"
+      sha256 "065d40a701a82c3ee424edd5595f0fe5ce314c04716e40aa371e5cee072466b8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/otpx/releases/download/v0.5.1/otpx-aarch64-unknown-linux-gnu"
-      sha256 "8aa7dd647e29d6805170db2784d95a607b2c52768dd59063c80dfaa6c8dd67cf"
+      url "https://github.com/maxgfr/otpx/releases/download/v0.5.2/otpx-aarch64-unknown-linux-gnu"
+      sha256 "8f6a3856a55b05eaf1b3c15bd400f318f4543208115c8c65dea697b4d45e194e"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/otpx/releases/download/v0.5.1/otpx-x86_64-unknown-linux-gnu"
-      sha256 "05b145f5809ad95a63863f9caf777f2848fa769fb252b1ba1bbcd26701aedd4f"
+      url "https://github.com/maxgfr/otpx/releases/download/v0.5.2/otpx-x86_64-unknown-linux-gnu"
+      sha256 "652da95381a00fe928b40e6262f98abe4ddaefc633d23476787b67af18c7ee93"
     end
   end
 
