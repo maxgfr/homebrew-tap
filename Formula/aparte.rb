@@ -5,25 +5,25 @@ class Aparte < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/aparte/releases/download/v1.8.0/aparte-aarch64-apple-darwin"
-      sha256 "a0e106e6d4dadcfd27f2b0cfc50d14735a0d3d812b0cb8ba2d31fa457e3c6954"
+      url "https://github.com/maxgfr/aparte/releases/download/v1.8.1/aparte-aarch64-apple-darwin"
+      sha256 "f57a9d10425ec2e1a7e1bdee57984f0c81c2a2cb5678ac133e2ce2e9d5222716"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/aparte/releases/download/v1.8.0/aparte-x86_64-apple-darwin"
-      sha256 "30f463174eedfbe84fc7b1469ec1d28622525dae4ca97a1836408633f0d9f6db"
+      url "https://github.com/maxgfr/aparte/releases/download/v1.8.1/aparte-x86_64-apple-darwin"
+      sha256 "1845b82acae7925715eb1a3b51f74014654eb5341de8c2c272ced79f87b46e43"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/aparte/releases/download/v1.8.0/aparte-aarch64-unknown-linux-gnu"
-      sha256 "639bfe02f1836efc50528ca0a1b70ffdd2ab9318a35add35c73cfe0ddd0c2a94"
+      url "https://github.com/maxgfr/aparte/releases/download/v1.8.1/aparte-aarch64-unknown-linux-gnu"
+      sha256 "9900ede10ad0ff3a7266ce381d79404b2f7be81e83167dc71c7222568e2eb781"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/aparte/releases/download/v1.8.0/aparte-x86_64-unknown-linux-gnu"
-      sha256 "e714989a268183ed7d890dfc16f3a863275cf9e268f78f42ecd409cfbbf473d7"
+      url "https://github.com/maxgfr/aparte/releases/download/v1.8.1/aparte-x86_64-unknown-linux-gnu"
+      sha256 "d4c736ed126f2b4977644ebcb59514f6b932cb1d73df3cc6a6753d597b329f0f"
     end
   end
 
