@@ -10,20 +10,20 @@ class Verbatim < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/maxgfr/verbatim/releases/download/v2.5.1/verbatim-macos-arm64"
-      sha256 "72c0fe37bb504239f8edbbbbf4c791bced5fb4652d2e14779aaf7eb8d609b754"
+      url "https://github.com/maxgfr/verbatim/releases/download/v2.6.0/verbatim-macos-arm64"
+      sha256 "504cc12ed7df64c4cf890b70161a63e59484848347663b5fbadd23a526dd7543"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/maxgfr/verbatim/releases/download/v2.5.1/verbatim-linux-arm64"
-      sha256 "a49c52694f9e5ab503854dec34309c8f7cdd048ffa3fe1c695d940ce460b1c45"
+      url "https://github.com/maxgfr/verbatim/releases/download/v2.6.0/verbatim-linux-arm64"
+      sha256 "120627694f00799eb5c182f3ba5bc518c4e47d470ffcc93b598d2141e767141b"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/verbatim/releases/download/v2.5.1/verbatim-linux-x64"
-      sha256 "fcbf70eacd191b86c4b5060cf2d467e4166bb32079864c5c52a722ec3f932aef"
+      url "https://github.com/maxgfr/verbatim/releases/download/v2.6.0/verbatim-linux-x64"
+      sha256 "edfa2795e77ef3eed87b07a80ff3f4fea7d884daa9cc13afec4b229ca7ba47bb"
     end
   end
 
