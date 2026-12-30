@@ -7,13 +7,13 @@ class Andro < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/maxgfr/andro/releases/download/v1.3.3/andro-macos-arm64"
-      sha256 "eb4b74a061565f1524089f548bb1a49660bec892d73582ed4f8eb23673469751"
+      url "https://github.com/maxgfr/andro/releases/download/v1.3.5/andro-macos-arm64"
+      sha256 "7a528495aab9e24a5ba1e8dae40a567b36ba9ab74bf60543d18a5fac81085e2d"
     end
 
     on_intel do
-      url "https://github.com/maxgfr/andro/releases/download/v1.3.3/andro-macos-x64"
-      sha256 "c0c48966f725d2b3e73003131b77e3742389d2427aecb677bbd40886a783a9b7"
+      url "https://github.com/maxgfr/andro/releases/download/v1.3.5/andro-macos-x64"
+      sha256 "a7b2a8362400672a44cbb4212ee7bcddce996dabda748e4903ff9201d30fb483"
     end
   end
 
