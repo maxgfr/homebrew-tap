@@ -1,8 +1,8 @@
 class InstaWhoUnfollowedMe < Formula
   desc "List the Instagram accounts that do not follow you back"
   homepage "https://github.com/maxgfr/insta-who-unfollowed-me"
-  url "https://registry.npmjs.org/insta-who-unfollowed-me/-/insta-who-unfollowed-me-1.7.3.tgz"
-  sha256 "1b264e1e926d18021bf75671e4a6e30a404bf4eb4aab0a504adeb0ba4bfc3d16"
+  url "https://registry.npmjs.org/insta-who-unfollowed-me/-/insta-who-unfollowed-me-1.7.4.tgz"
+  sha256 "6e8e91613301260918fe44f7a92a05377ba97201ae0349b2c65ce6e0fc1fcb0b"
   license "MIT"
 
   depends_on "node"
