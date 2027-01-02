@@ -1,0 +1,120 @@
+name: Update insta-who-unfollowed-me Formula
+
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-formula:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Get latest version from npm
+        id: get_release
+        run: |
+          set -euo pipefail
+
+          PACKAGE="insta-who-unfollowed-me"
+
+          # Get latest version from npm registry
+          VERSION=$(curl -s "https://registry.npmjs.org/${PACKAGE}/latest" | jq -r '.version // empty')
+
+          if [ -z "$VERSION" ] || [ "$VERSION" = "null" ]; then
+            echo "No version found on npm"
+            exit 1
+          fi
+
+          # The tag goes into the scripts below and into the formula: only a plain version gets through.
+          if ! [[ "$VERSION" =~ ^(cli-)?v?[0-9][0-9A-Za-z.+-]*$ ]]; then
+            echo "Not a version: $VERSION"
+            exit 1
+          fi
+
+          URL="https://registry.npmjs.org/${PACKAGE}/-/${PACKAGE}-${VERSION}.tgz"
+
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "url=$URL" >> $GITHUB_OUTPUT
+
+          echo "Latest version: $VERSION"
+          echo "Tarball URL: $URL"
+
+      - name: Download and calculate SHA256
+        id: calculate_sha
+        run: |
+          set -euo pipefail
+
+          curl -fL -o package.tgz "${{ steps.get_release.outputs.url }}"
+          SHA256=$(sha256sum package.tgz | awk '{print $1}')
+
+          echo "sha256=$SHA256" >> $GITHUB_OUTPUT
+          echo "SHA256: $SHA256"
+
+          rm package.tgz
+
+      - name: Check if update is needed
+        id: check_update
+        run: |
+          set -euo pipefail
+
+          # Extract current version from the URL in the formula (no explicit version line)
+          CURRENT_VERSION=$(grep 'url "' Formula/insta-who-unfollowed-me.rb | sed -E 's/.*insta-who-unfollowed-me-([0-9][^"]+)\.tgz.*/\1/')
+          NEW_VERSION="${{ steps.get_release.outputs.version }}"
+
+          echo "Current version: $CURRENT_VERSION"
+          echo "New version: $NEW_VERSION"
+
+          if [ "$CURRENT_VERSION" != "$NEW_VERSION" ]; then
+            echo "needs_update=true" >> $GITHUB_OUTPUT
+            echo "Update needed!"
+          else
+            echo "needs_update=false" >> $GITHUB_OUTPUT
+            echo "Already up to date"
+          fi
+
+      - name: Update Formula
+        if: steps.check_update.outputs.needs_update == 'true'
+        run: |
+          set -euo pipefail
+
+          URL="${{ steps.get_release.outputs.url }}"
+          SHA256="${{ steps.calculate_sha.outputs.sha256 }}"
+
+          sed -i "s|url \".*\"|url \"$URL\"|g" Formula/insta-who-unfollowed-me.rb
+          sed -i "s|sha256 \".*\"|sha256 \"$SHA256\"|g" Formula/insta-who-unfollowed-me.rb
+
+          echo "Formula updated successfully"
+
+      - name: Commit and push changes
+        if: steps.check_update.outputs.needs_update == 'true'
+        run: |
+          set -euo pipefail
+
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          git add Formula/insta-who-unfollowed-me.rb
+          git commit -m "chore: update insta-who-unfollowed-me to ${{ steps.get_release.outputs.version }}"
+          # Many formulas are updated at the same hour: when another one was pushed first, start again from it.
+          for _ in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((RANDOM % 10 + 1))
+            git pull --rebase
+          done
+          exit 1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Summary
+        if: steps.check_update.outputs.needs_update == 'true'
+        run: |
+          echo "✅ Formula updated to version ${{ steps.get_release.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Version**: ${{ steps.get_release.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **URL**: ${{ steps.get_release.outputs.url }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **SHA256**: ${{ steps.calculate_sha.outputs.sha256 }}" >> $GITHUB_STEP_SUMMARY

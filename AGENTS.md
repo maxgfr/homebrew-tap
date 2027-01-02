@@ -91,9 +91,11 @@ introduces a new one.
 - No `resource` blocks: wheels of the scientific stack (DuckDB, pyarrow, numpy)
   are not built from source by Homebrew
 
-### NPM package formulas (db-schema-toolkit)
+### NPM package formulas (db-schema-toolkit, insta-who-unfollowed-me)
 - Download from npmjs.org registry
 - Require `node` dependency
+- A package with runtime dependencies is installed with `npm install *std_npm_args`
+  (insta-who-unfollowed-me); a self-contained bundle is only copied (db-schema-toolkit)
 
 ### Formulas depending on another formula of this tap (web-watcher → webindex)
 - Declare it as `depends_on "maxgfr/tap/<name>"` (fully qualified, next to the system deps)
@@ -146,6 +148,7 @@ introduces a new one.
 | 15:30 | pqbox |
 | 16:30 | harn |
 | 17:30 | mattermost-helpers |
+| 18:30 | insta-who-unfollowed-me |
 | every 2 h at :45 | crible |
 
 All formulas have an update workflow — never leave one manually updated
@@ -376,6 +379,17 @@ workflow reads the current tag from `url`. The formula test is offline:
 `--version` against the tag, `--help`, and `validate` on the bundled example
 annonce. `caveats` name the Chromium-based browser (Chrome or Brave) the
 scraper and CDP commands drive, and point to `npx skills add maxgfr/leboncoin-cdp`.
+
+Note for insta-who-unfollowed-me: an npm package formula whose workflow reads the
+version from npm, not from the GitHub release: npm can serve a version some time
+after the release exists. Password logins run instagrapi in a virtualenv that the
+CLI creates in `~/.insta-who-unfollowed-me/python` with the `python3` on its PATH, so
+the formula depends on a versioned Python and `bin/insta-who-unfollowed-me` is a
+`write_env_script` wrapper that puts it, and Homebrew's node, first on the PATH.
+The dependency keeps `brew autoremove` from deleting the Python the virtualenv links
+to. When moving to another Python, change `python@3.x` on both lines of the
+formula; from 1.7.4 the CLI rebuilds the virtualenv itself. The formula test is
+offline: `--version`, and a malformed `--sessionid` refused before any request.
 
 Note for mattermost-helpers: a single bash script like github-helpers (bash 3.2,
 so no `bash` dependency). It has a `service` block: `brew services start` runs

@@ -505,6 +505,18 @@ crible --data-dir ~/crible stats --symbol MC.PA roic gross_margin      # where i
 crible --data-dir ~/crible mcp                                         # MCP server over stdio
 ```
 
+#### [insta-who-unfollowed-me](https://github.com/maxgfr/insta-who-unfollowed-me)
+
+List the Instagram accounts that do not follow you back
+
+**Note:** if you installed it with npm, run `npm uninstall -g --prefix "$(brew --prefix)" insta-who-unfollowed-me` first: both install the same command.
+
+```bash
+brew install maxgfr/tap/insta-who-unfollowed-me
+insta-who-unfollowed-me                            # asks for your email and password
+insta-who-unfollowed-me --stats -f csv -o out.csv  # export the list
+```
+
 #### [web-watcher](https://github.com/maxgfr/web-watcher)
 
 Watch APIs and websites for changes and get notified in the terminal
